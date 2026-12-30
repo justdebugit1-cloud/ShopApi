@@ -1,0 +1,26 @@
+@host = http://localhost:5003
+
+GET {{host}}/api/products
+
+###
+
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{
+  "customerName": "Test Customer",
+  "email": "test@mail.com",
+  "address": "1 Debug Street",
+  "city": "Pune",
+  "postalCode": "411001",
+  "deliveryDate": "2026-12-20",
+  "paymentMethod": "Card",
+  "items": [
+    { "productId": 1, "quantity": 2 },
+    { "productId": 3, "quantity": 1 }
+  ]
+}
+
+###
+
+GET {{host}}/api/orders
